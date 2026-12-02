@@ -1,0 +1,26 @@
+{
+  "Stinklo": [
+    { "name": "Bad Breath", "cooldown": 3, "range": 4, "damage": 8, "push": 7 },
+    { "name": "Weeee", "cooldown": 6, "range": 9, "damage": 11, "push": 12 },
+    { "name": "Breath Feint", "cooldown": 8, "range": 5, "damage": 5, "push": 4, "disable": 0.35 },
+    { "name": "Copycat", "cooldown": 12, "range": 7, "damage": 10, "push": 8 }
+  ],
+  "Blondini": [
+    { "name": "Normal Punch", "cooldown": 2, "range": 3.2, "damage": 9, "push": 4 },
+    { "name": "Multi-Punch", "cooldown": 6, "range": 3.8, "damage": 14, "push": 7 },
+    { "name": "Kick", "cooldown": 5, "range": 4.5, "damage": 12, "push": 8 },
+    { "name": "Uppercut", "cooldown": 9, "range": 3.5, "damage": 16, "push": 7, "launch": 4 }
+  ],
+  "Cosmos": [
+    { "name": "Fringe Jab", "cooldown": 3, "range": 3.5, "damage": 9, "push": 5 },
+    { "name": "Long Fringe", "cooldown": 6, "range": 5.5, "damage": 11, "push": 7 },
+    { "name": "Fringe Sweep", "cooldown": 8, "range": 4.5, "damage": 10, "push": 8, "area": true },
+    { "name": "Curl Launch", "cooldown": 10, "range": 4, "damage": 12, "push": 7, "launch": 3 }
+  ],
+  "Thicko": [
+    { "name": "Heavy Punch", "cooldown": 3, "range": 3.2, "damage": 9.9, "push": 7 },
+    { "name": "Heavy Combo", "cooldown": 8, "range": 3.8, "damage": 15.4, "push": 10 },
+    { "name": "Heavy Kick", "cooldown": 7, "range": 4.5, "damage": 13.2, "push": 11 },
+    { "name": "Disable", "cooldown": 14, "range": 3.6, "damage": 17.6, "push": 7, "disable": 1.5 }
+  ]
+}

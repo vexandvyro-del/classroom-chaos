@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Classroom Chaos</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main id="game">
+  <canvas id="world"></canvas>
+  <section id="select" class="screen">
+    <div class="select-card">
+      <div class="eyebrow">HOMEROOM SHOWDOWN</div>
+      <h1>CLASSROOM<br><span>CHAOS</span></h1>
+      <p>Pick your player. Find a route. Make a scene.</p>
+      <div id="characters"></div>
+      <button id="play">ENTER CLASS</button>
+      <small>Movement is quick and bouncy. Tags are cartoon style.</small>
+    </div>
+  </section>
+  <div id="hud" class="hidden">
+    <div id="topline"><div class="brand">CLASSROOM <b>CHAOS</b></div><div id="status">CONNECTING…</div></div>
+    <div id="health"><span>YOU</span><div class="bar"><i id="healthfill"></i></div><b id="hptext">100</b></div>
+    <div id="kit"></div>
+    <div id="ult"><span>ULTIMATE</span><div class="bar"><i id="ultfill"></i></div><button id="ultbtn">READY</button></div>
+    <div id="controls">
+      <button id="hide-controls" aria-label="Hide controls">×</button>
+      <b>CLASSROOM CONTROLS</b>
+      <div><kbd>W A S D</kbd> MOVE</div>
+      <div><kbd>Q</kbd> DASH <kbd>C</kbd> SLIDE</div>
+      <div><kbd>SHIFT</kbd> SPRINT <kbd>F</kbd> BLOCK</div>
+      <div><kbd>SPACE</kbd> JUMP <kbd>1–4</kbd> MOVES</div>
+      <div><kbd>RMB DRAG</kbd> LOOK</div>
+      <div><kbd>CLICK</kbd> TAG</div>
+      <div><kbd>H</kbd> HEAL <small id="heal-status">READY</small></div>
+    </div>
+    <div id="removed-overlay" class="hidden"><b>PRINCIPAL’S OFFICE</b><span>Back in the match soon…</span></div>
+    <div id="toast"></div>
+    <div id="crosshair">+</div>
+  </div>
+</main>
+<script type="module" src="/client.js"></script>
+</body>
+</html>
