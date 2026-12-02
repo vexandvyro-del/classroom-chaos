@@ -20,11 +20,12 @@ Create a **Web Service** from this folder. Set the build command to `npm install
 - **WASD** move · **Shift** sprint · **Space** jump
 - **Q** dash · **C** slide · **F** block
 - **Mouse click** shared tag · **1–4** character moves
-- **H** limited heal · **R** charged ultimate
+- **R** charged ultimate · Practice on the Weakest Dummy while waiting
 - Hold the right mouse button and move the mouse to look around
 
 ## Prototype notes
 
-Movement is client-predicted for responsive controls, with server speed and arena bounds. The server checks attack ranges, facing for blocks, move cooldowns, damage, ultimate charge, healing cooldowns, and respawns. The classroom geometry and combat use procedural low-poly shapes. The control panel can be dismissed with its × button.
+Movement is client-predicted for responsive controls, with server speed and arena bounds. The server checks attack ranges, facing for blocks, move cooldowns, damage, ultimate charge, respawns, and a training dummy. The classroom geometry and combat use procedural low-poly shapes. The control panel can be dismissed with its × button.
 
-Run `npm test` for the multiplayer integration checks. They cover movement limits, attacks, blocks, healing, moves, status effects, removal, respawns, static file handling, and WebSocket message limits.
+Run `npm test` for the multiplayer integration checks. They cover movement limits, attacks, blocks, moves, dummy combat, status effects, removal, respawns, static file handling, and WebSocket message limits.
+

@@ -45,7 +45,7 @@ async function moveTo(client,x,z,yaw=0,blocking=false){
 
 before(async () => {
   const port = await freePort(); baseUrl = `http://127.0.0.1:${port}`;
-  serverProcess = spawn(process.execPath, [path.join(__dirname, '..', 'server.js')], { env: { ...process.env, PORT: String(port) }, stdio: 'ignore' });
+  serverProcess = spawn(process.execPath, [path.join(__dirname, '..', 'server.js')], { env: { ...process.env, PORT: String(port), CLASSROOM_TEST:'1' }, stdio: 'ignore' });
   await waitFor(async () => { try { const r=await fetch(baseUrl);return r.ok; } catch { return false; } });
 });
 after(async () => {
@@ -86,7 +86,7 @@ test('welcomes players and synchronizes selected character and health', async ()
   const a=await connect(), b=await connect();
   a.send({type:'select',character:'Cosmos',name:'Cosmos'});
   const state=await getState(a,s=>s.players.some(p=>p.id===a.id&&p.character==='Cosmos'));
-  assert.equal(state.players.length,2);
+  assert.equal(state.players.length,3);
   assert.ok(state.players.every(p=>p.hp===100));
 });
 
@@ -124,7 +124,16 @@ test('valid nearby attacks reduce health and cooldown blocks repeat tags', async
   assert.equal(state.players.find(p=>p.id===b.id).hp,93);
 });
 
-test('blocks guard only from the front', async () => {
+test('practice dummy is present and can be damaged', async () => {
+  const a=await connect();
+  const state=await getState(a,s=>s.players.some(p=>p.id==='practice-dummy'));
+  const dummy=state.players.find(p=>p.id==='practice-dummy');
+  assert.equal(dummy.name,'Weakest Dummy');
+  await moveTo(a,0,-7,0);
+  a.send({type:'attack',target:'practice-dummy',move:0});
+  const hit=await getState(a,s=>s.players.some(p=>p.id==='practice-dummy'&&p.hp===93));
+  assert.equal(hit.players.find(p=>p.id==='practice-dummy').hp,93);
+});test('blocks guard only from the front', async () => {
   const a=await connect(),b=await connect();
   await new Promise(r=>setTimeout(r,1550));
   await moveTo(a,0,0,Math.PI/2);await moveTo(b,2,0,-Math.PI/2,true);
@@ -139,22 +148,6 @@ test('blocks guard only from the front', async () => {
   a.send({type:'attack',target:b.id,move:0});
   state=await getState(a,s=>s.players.some(p=>p.id===b.id&&p.hp===93));
   assert.equal(state.players.find(p=>p.id===b.id).hp,93);
-});
-
-test('healing has a server-side cooldown and health cap', async () => {
-  const a=await connect(),b=await connect();
-  await new Promise(r=>setTimeout(r,1550));
-  await moveTo(a,0,0,Math.PI/2);await moveTo(b,2,0,0);
-  b.send({type:'heal'});
-  let state=await getState(a,s=>s.players.some(p=>p.id===b.id&&p.hp===100));
-  assert.equal(state.players.find(p=>p.id===b.id).healCooldown,0,'healing at full health must not waste the cooldown');
-  a.send({type:'attack',target:b.id,move:0});
-  await getState(a,s=>s.players.some(p=>p.id===b.id&&p.hp===93));
-  b.send({type:'heal'});
-  state=await getState(a,s=>s.players.some(p=>p.id===b.id&&p.hp===100));
-  b.send({type:'heal'}); await new Promise(r=>setTimeout(r,150));
-  state=await getState(a,s=>s.players.some(p=>p.id===b.id&&p.hp===100&&p.healCooldown>23));
-  assert.equal(state.players.find(p=>p.id===b.id).hp,100);
 });
 
 test('move cooldowns come from shared balance data and remote actions expire', async () => {
@@ -268,3 +261,11 @@ test('Thicko hits harder, remains tougher, and Disable briefly stops movement', 
   state=await getState(a,s=>s.players.some(p=>p.id===a.id&&Math.abs(p.hp-93.25)<.01));
   assert.ok(state.players.find(p=>p.id===a.id).hp<100,'Thicko receives 75% damage');
 });
+
+
+
+
+
+
+
+
